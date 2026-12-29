@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 930" role="img" aria-labelledby="t d">
+<title id="t">The three tracks</title>
+<desc id="d">Three staves, one per track. Small: build, then one PR. Standard: contract, build, one PR. High risk: contract, a pause that waits for your yes, build, one PR.</desc>
+<style>
+text{font-family:Didot,"Bodoni 72","Bodoni MT",Georgia,"Times New Roman",serif;fill:#F1FAFA}
+.role{font-size:26px;font-style:italic;text-anchor:middle}
+.name{font-size:46px}
+.you{fill:#FFC145}
+.slur{fill:none;stroke:#8CC3CC;stroke-width:2.4;stroke-linecap:round}
+</style>
+<rect width="640" height="930" fill="#0F4C5C"/>
+<text class="name" x="38" y="70">Small</text><text x="602" y="70" font-size="28" text-anchor="end" fill-opacity=".85">fixes, copy, config</text>
+<g stroke="#5E9CA8" stroke-width="1.6"><path d="M40 136H363.9"/><path d="M40 153H363.9"/><path d="M40 170H363.9"/><path d="M40 187H363.9"/><path d="M40 204H363.9"/></g><g stroke="#8CC3CC" stroke-width="2.2"><path d="M230 136v68"/><path d="M352 136v68"/><path d="M363.9 135.2v69.6" stroke-width="6.8"/></g>
+<ellipse cx="75" cy="187" rx="10.625" ry="7.31" transform="rotate(-20 75 187)" fill="#F1FAFA"/><path d="M84.52 187v-52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="115" cy="170" rx="10.625" ry="7.31" transform="rotate(-20 115 170)" fill="#F1FAFA"/><path d="M105.48 170v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="155" cy="178.5" rx="10.625" ry="7.31" transform="rotate(-20 155 178.5)" fill="#F1FAFA"/><path d="M164.52 178.5v-52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="195" cy="153" rx="10.625" ry="7.31" transform="rotate(-20 195 153)" fill="#F1FAFA"/><path d="M185.48 153v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<path class="slur" d="M75 115.6Q135 88.4 195 115.6"/>
+<text class="role" x="135" y="270.3">build</text>
+<g transform="translate(291 170) scale(0.85)"><path class="you" fill-rule="evenodd" d="M-19 0a19 11.500 0 1 0 38 0a19 11.500 0 1 0-38 0M-8.500-3a9 6.500 35 1 1 17 6a9 6.500 35 1 1-17-6"/></g>
+<text class="role you" x="291" y="270.3">one PR</text>
+<text class="name" x="38" y="370">Standard</text><text x="602" y="370" font-size="28" text-anchor="end" fill-opacity=".85">features</text>
+<g stroke="#5E9CA8" stroke-width="1.6"><path d="M40 436H473.9"/><path d="M40 453H473.9"/><path d="M40 470H473.9"/><path d="M40 487H473.9"/><path d="M40 504H473.9"/></g><g stroke="#8CC3CC" stroke-width="2.2"><path d="M150 436v68"/><path d="M340 436v68"/><path d="M462 436v68"/><path d="M473.9 435.2v69.6" stroke-width="6.8"/></g>
+<ellipse cx="75" cy="470" rx="10.625" ry="7.31" transform="rotate(-20 75 470)" fill="#F1FAFA"/><path d="M65.48 470v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="115" cy="453" rx="10.625" ry="7.31" transform="rotate(-20 115 453)" fill="#F1FAFA"/><path d="M105.48 453v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<path class="slur" d="M75 415.6Q95 395.2 115 415.6"/>
+<text class="role" x="95" y="570.3">contract</text>
+<ellipse cx="185" cy="487" rx="10.625" ry="7.31" transform="rotate(-20 185 487)" fill="#F1FAFA"/><path d="M194.52 487v-52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="225" cy="470" rx="10.625" ry="7.31" transform="rotate(-20 225 470)" fill="#F1FAFA"/><path d="M215.48 470v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="265" cy="478.5" rx="10.625" ry="7.31" transform="rotate(-20 265 478.5)" fill="#F1FAFA"/><path d="M274.52 478.5v-52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="305" cy="453" rx="10.625" ry="7.31" transform="rotate(-20 305 453)" fill="#F1FAFA"/><path d="M295.48 453v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<path class="slur" d="M185 415.6Q245 388.4 305 415.6"/>
+<text class="role" x="245" y="570.3">build</text>
+<g transform="translate(401 470) scale(0.85)"><path class="you" fill-rule="evenodd" d="M-19 0a19 11.500 0 1 0 38 0a19 11.500 0 1 0-38 0M-8.500-3a9 6.500 35 1 1 17 6a9 6.500 35 1 1-17-6"/></g>
+<text class="role you" x="401" y="570.3">one PR</text>
+<text class="name" x="38" y="670">High risk</text><text x="602" y="670" font-size="28" text-anchor="end" fill-opacity=".85">auth, billing, games</text>
+<g stroke="#5E9CA8" stroke-width="1.6"><path d="M40 736H595.9"/><path d="M40 753H595.9"/><path d="M40 770H595.9"/><path d="M40 787H595.9"/><path d="M40 804H595.9"/></g><g stroke="#8CC3CC" stroke-width="2.2"><path d="M150 736v68"/><path d="M272 736v68"/><path d="M462 736v68"/><path d="M584 736v68"/><path d="M595.9 735.2v69.6" stroke-width="6.8"/></g>
+<ellipse cx="75" cy="770" rx="10.625" ry="7.31" transform="rotate(-20 75 770)" fill="#F1FAFA"/><path d="M65.48 770v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="115" cy="753" rx="10.625" ry="7.31" transform="rotate(-20 115 753)" fill="#F1FAFA"/><path d="M105.48 753v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<path class="slur" d="M75 715.6Q95 695.2 115 715.6"/>
+<text class="role" x="95" y="870.3">contract</text>
+<path class="you" d="M198.25 753h25.5v9.35h-25.5z"/>
+<path d="M189.75 724.1a21.25 21.25 0 0 1 42.5 0" fill="none" stroke="#FFC145" stroke-width="3.4"/><circle class="you" cx="211" cy="719.85" r="3.57"/>
+<text class="role you" x="211" y="870.3">your yes</text>
+<ellipse cx="307" cy="787" rx="10.625" ry="7.31" transform="rotate(-20 307 787)" fill="#F1FAFA"/><path d="M316.52 787v-52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="347" cy="770" rx="10.625" ry="7.31" transform="rotate(-20 347 770)" fill="#F1FAFA"/><path d="M337.48 770v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="387" cy="778.5" rx="10.625" ry="7.31" transform="rotate(-20 387 778.5)" fill="#F1FAFA"/><path d="M396.52 778.5v-52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="427" cy="753" rx="10.625" ry="7.31" transform="rotate(-20 427 753)" fill="#F1FAFA"/><path d="M417.48 753v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<path class="slur" d="M307 715.6Q367 688.4 427 715.6"/>
+<text class="role" x="367" y="870.3">build</text>
+<g transform="translate(523 770) scale(0.85)"><path class="you" fill-rule="evenodd" d="M-19 0a19 11.500 0 1 0 38 0a19 11.500 0 1 0-38 0M-8.500-3a9 6.500 35 1 1 17 6a9 6.500 35 1 1-17-6"/></g>
+<text class="role you" x="523" y="870.3">one PR</text>
+</svg>

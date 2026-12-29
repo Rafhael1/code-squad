@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/images/banner.svg" width="100%" alt="Code squad. One request in, one merge-ready pull request out. A musical score where one melody passes from Maestro to forge, breaker and prism, and ends on one PR.">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/banner-mobile.svg">
+    <img src="docs/images/banner.svg" width="100%" alt="Code squad. One request in, one merge-ready pull request out. A musical score where one melody passes from Maestro to forge, breaker and prism, and ends on one PR.">
+  </picture>
 </p>
 
 <p align="center">
@@ -9,14 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> &nbsp;&nbsp; <a href="#use">Use</a> &nbsp;&nbsp; <a href="#the-squad">The squad</a> &nbsp;&nbsp; <a href="#house-rules">House rules</a> &nbsp;&nbsp; <a href="#your-settings">Your settings</a>
+  <a href="#install">Install</a> &nbsp;&nbsp; <a href="#use">Use</a> &nbsp;&nbsp; <a href="#three-tracks">Tracks</a> &nbsp;&nbsp; <a href="#the-squad">The&nbsp;squad</a> &nbsp;&nbsp; <a href="#house-rules">House&nbsp;rules</a> &nbsp;&nbsp; <a href="#your-settings">Your&nbsp;settings</a>
 </p>
 
-Code squad is a skill for [Orca](https://github.com/stablyai/orca). You talk to **Maestro**, the coordinator. It picks who does the work, starts each one as an Orca worker with its own model and effort, checks what comes back and gives you the PR link. It never merges or deploys without your yes.
-
-```bash
-npx skills add Rafhael1/code-squad -g
-```
+Code squad is a skill for [Orca](https://github.com/stablyai/orca). You talk to **Maestro**, the coordinator. It picks who does the work, starts each one as an Orca worker with its own model and effort, checks what comes back and gives you the PR link. **It never merges or deploys without your yes.**
 
 A small fix, from a real run (shortened):
 
@@ -26,39 +25,11 @@ A small fix, from a real run (shortened):
 >
 > **Maestro:** slug() is fixed and in a draft PR. Tests pass, and the new regression test failed before the fix. Slugs for titles with punctuation will now differ, so check this if any are stored. Left for you: mark the PR ready and merge it.
 
-## How a request flows
-
-A full-stack feature plays out like the score above:
-
-1. **Maestro** takes your request and picks the track.
-2. **forge** writes the contract and builds the API.
-3. **A reviewer** checks it, only if you said yes.
-4. **prism** builds the screens on the finished API.
-5. You get **one PR** to merge.
-
-Most requests need fewer steps. Maestro picks one of three tracks:
-
-| Track | For | What changes |
-| --- | --- | --- |
-| **Small** | Fixes, copy, config, small changes | One engineer on a cheaper model |
-| **Standard** | Features | The engineer writes a short contract, then builds |
-| **High risk** | Auth, billing, cross-system work, games | You approve the contract before the build |
-
-## The squad
-
-| Role | Plays | Default model |
-| --- | --- | --- |
-| `forge` | Backend, APIs, databases, CLIs, infra code, CI, production bugs | Opus 5.6 |
-| `prism` | Web pages, components, styling, client state, accessibility | Opus 5.6 |
-| `spec-writer` | A written spec, when you ask for one | Sonnet 5.6 |
-| `atlas` | AWS, Azure and AI architecture, cost, choosing between designs | Opus 5.6 |
-| `breaker` | Bug hunting in live flows, races and games | Opus 5.6 |
-| `security-reviewer` | Security review of a change or repo | Opus 5.6 |
-| `design-critic` | Review of a screen | Sonnet 5.6 |
-
-On the Small track, `forge` and `prism` use Sonnet 5.6. You can [change any of these](#your-settings).
-
 ## Install
+
+```bash
+npx skills add Rafhael1/code-squad -g
+```
 
 You need:
 
@@ -67,26 +38,51 @@ You need:
 - `git`, `jq` and the [GitHub CLI](https://cli.github.com), signed in with `gh auth login`.
 - macOS. Linux should work, but only the launcher is tested there. Windows is not supported.
 
-```bash
-npx skills add Rafhael1/code-squad -g
-```
-
-To update:
-
-```bash
-npx skills update code-squad -g
-```
+To update, run `npx skills update code-squad -g`.
 
 ## Use
 
-In an Orca session, inside your repo, ask for what you want:
+In an Orca session, inside your repo, ask for what you want. Maestro answers in your language.
 
-- `/code-squad add CSV export to the orders page`
-- `/code-squad fix the login redirect, no review`
-- `/code-squad do ABC-12` (a Linear ticket, optional)
-- `Ask atlas whether this should be a queue or a cron job`
+| You want | You type |
+| --- | --- |
+| A feature | `/code-squad add CSV export to the orders page` |
+| A quick fix | `/code-squad fix the login redirect, no review` |
+| A Linear ticket done | `/code-squad do ABC-12` |
+| Advice, no code | `Ask atlas whether this should be a queue or a cron job` |
 
-Maestro answers in your language.
+## Three tracks
+
+Maestro sizes each request and tells you which track it picked. Gold marks where you come in.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/tracks-mobile.svg">
+    <img src="docs/images/tracks.svg" width="100%" alt="Three staves, one per track. Small, for fixes, copy and config: build, then one PR. Standard, for features: contract, build, one PR. High risk, for auth, billing and games: contract, a pause that waits for your yes, build, one PR.">
+  </picture>
+</p>
+
+- **Small** uses one engineer on a cheaper model.
+- **Standard** starts with a short contract: what the change must do, written before the code.
+- **High risk** stops at the contract until you approve it. Cross-system work goes here too.
+
+When a feature needs both an API and screens, `forge` finishes the API first and `prism` builds on it. It is still one PR.
+
+## The squad
+
+`forge` and `prism` are the engineers: only they write production code. The next three are reviewers and run only with your yes. The last two help before there is code.
+
+| Role | Plays | Default model |
+| --- | --- | --- |
+| `forge` | Backend, APIs, databases, CLIs, infra code, CI, production bugs | Opus 5.6 |
+| `prism` | Web pages, components, styling, client state, accessibility | Opus 5.6 |
+| `security-reviewer` | Security review of a change or repo | Opus 5.6 |
+| `breaker` | Bug hunting in live flows, races and games | Opus 5.6 |
+| `design-critic` | Review of a screen | Sonnet 5.6 |
+| `atlas` | AWS, Azure and AI architecture, cost, choosing between designs | Opus 5.6 |
+| `spec-writer` | A written spec, when you ask for one | Sonnet 5.6 |
+
+On the Small track, `forge` and `prism` use Sonnet 5.6. You can [change any of these](#your-settings).
 
 ## House rules
 
@@ -100,7 +96,8 @@ The squad saves tokens first, then time. These rules are its design, so they are
 
 The [launcher script](skills/code-squad/scripts/start.sh) enforces the limits on worktrees, sessions and roles. The rest are instructions to Maestro.
 
-New worktrees start **without your claude.ai connectors**, because each one costs tokens in every session. The launcher does this with a `.claude/settings.local.json` in the worktree, kept out of git. If a task needs a connector, such as Figma, say so.
+> [!NOTE]
+> New worktrees start **without your claude.ai connectors**, because each one costs tokens in every session. The launcher does this with a `.claude/settings.local.json` in the worktree, kept out of git. If a task needs a connector, such as Figma, say so.
 
 ## Your settings
 

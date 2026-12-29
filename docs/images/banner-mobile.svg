@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" role="img" aria-labelledby="t d">
+<title id="t">Code squad</title>
+<desc id="d">A musical score in one-one time. One melody passes from Maestro to forge, breaker and prism, one at a time, and ends on a single note: one PR.</desc>
+<style>
+text{font-family:Didot,"Bodoni 72","Bodoni MT",Georgia,"Times New Roman",serif;fill:#F1FAFA}
+.role{font-size:28px;font-style:italic;text-anchor:middle}
+.name{font-size:96px}
+.you{fill:#FFC145}
+.slur{fill:none;stroke:#8CC3CC;stroke-width:2.4;stroke-linecap:round}
+</style>
+<rect width="640" height="470" fill="#0F4C5C"/>
+<text class="name" x="36" y="112" letter-spacing="-1.5">Code squad</text><text x="40" y="170" font-size="33">One request in,</text><text x="40" y="210" font-size="33">one merge-ready pull request out</text>
+<g stroke="#5E9CA8" stroke-width="1.6"><path d="M40 300H592.2"/><path d="M40 317H592.2"/><path d="M40 334H592.2"/><path d="M40 351H592.2"/><path d="M40 368H592.2"/></g><g stroke="#8CC3CC" stroke-width="2.2"><path d="M161 300v68"/><path d="M279 300v68"/><path d="M366 300v68"/><path d="M484 300v68"/><path d="M580.3 300v68"/><path d="M592.2 299.2v69.6" stroke-width="6.8"/></g>
+<text x="57" y="330.6" font-size="40.8" font-weight="bold" text-anchor="middle">1</text>
+<text x="57" y="364.6" font-size="40.8" font-weight="bold" text-anchor="middle">1</text>
+<ellipse cx="102" cy="334" rx="10.625" ry="7.31" transform="rotate(-20 102 334)" fill="#F1FAFA"/><path d="M92.48 334v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="133" cy="317" rx="10.625" ry="7.31" transform="rotate(-20 133 317)" fill="#F1FAFA"/><path d="M123.48 317v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<path class="slur" d="M102 279.6Q117.5 259.965 133 279.6"/>
+<text class="role" x="117.5" y="434.3">Maestro</text>
+<ellipse cx="189" cy="359.5" rx="10.625" ry="7.31" transform="rotate(-20 189 359.5)" fill="#F1FAFA"/><path d="M198.52 359.5v-52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="220" cy="342.5" rx="10.625" ry="7.31" transform="rotate(-20 220 342.5)" fill="#F1FAFA"/><path d="M229.52 342.5v-52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="251" cy="317" rx="10.625" ry="7.31" transform="rotate(-20 251 317)" fill="#F1FAFA"/><path d="M241.48 317v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<path class="slur" d="M189 279.6Q220 257.33 251 279.6"/>
+<text class="role" x="220" y="434.3">forge</text>
+<ellipse cx="307" cy="308.5" rx="10.625" ry="7.31" transform="rotate(-20 307 308.5)" fill="#F1FAFA"/><path d="M297.48 308.5v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="338" cy="334" rx="10.625" ry="7.31" transform="rotate(-20 338 334)" fill="#F1FAFA"/><path d="M328.48 334v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<path class="slur" d="M307 279.6Q322.5 259.965 338 279.6"/>
+<text class="role" x="322.5" y="434.3">breaker</text>
+<ellipse cx="394" cy="342.5" rx="10.625" ry="7.31" transform="rotate(-20 394 342.5)" fill="#F1FAFA"/><path d="M403.52 342.5v-52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="425" cy="325.5" rx="10.625" ry="7.31" transform="rotate(-20 425 325.5)" fill="#F1FAFA"/><path d="M415.48 325.5v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<ellipse cx="456" cy="334" rx="10.625" ry="7.31" transform="rotate(-20 456 334)" fill="#F1FAFA"/><path d="M446.48 334v52.7" stroke="#F1FAFA" stroke-width="2.2"/>
+<path class="slur" d="M394 279.6Q425 257.33 456 279.6"/>
+<text class="role" x="425" y="434.3">prism</text>
+<g transform="translate(532.15 334) scale(0.85)"><path class="you" fill-rule="evenodd" d="M-19 0a19 11.500 0 1 0 38 0a19 11.500 0 1 0-38 0M-8.500-3a9 6.500 35 1 1 17 6a9 6.500 35 1 1-17-6"/></g>
+<text class="role you" x="532.15" y="434.3">one PR</text>
+</svg>
