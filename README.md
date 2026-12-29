@@ -28,15 +28,15 @@ A small fix, from a real run (shortened):
 
 ## How a request flows
 
-```mermaid
-flowchart LR
-    maestro([Maestro<br>takes your<br>request]) --> forge[forge<br>builds<br>the API]
-    forge --> review{{Review<br>only with<br>your yes}}
-    review --> prism[prism<br>builds the<br>screens]
-    prism --> pr([One PR<br>for you<br>to merge])
-```
+A full-stack feature plays out like the score above:
 
-This is a full-stack feature. Most requests need fewer steps. Maestro picks one of three tracks:
+1. **Maestro** takes your request and picks the track.
+2. **forge** writes the contract and builds the API.
+3. **A reviewer** checks it, only if you said yes.
+4. **prism** builds the screens on the finished API.
+5. You get **one PR** to merge.
+
+Most requests need fewer steps. Maestro picks one of three tracks:
 
 | Track | For | What changes |
 | --- | --- | --- |
