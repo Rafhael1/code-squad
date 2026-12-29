@@ -15,4 +15,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -v tests
       - if: runner.os == 'Linux'
-        run: shellcheck -S warning skills/code-squad/scripts/start.sh
+        run: shellcheck -x -S warning skills/code-squad/scripts/*.sh

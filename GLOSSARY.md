@@ -25,7 +25,7 @@ A **Worker** whose **Role** is `forge` or `prism`, the only two that write produ
 _Avoid_: Developer, builder
 
 **Reviewer**:
-A **Worker** whose **Role** is `security-reviewer`, `breaker` or `design-critic`. It runs only with the user's yes.
+A **Worker** whose **Role** is `security-reviewer`, `breaker` or `design-critic`. It runs only with the user's yes, side by side with the other approved ones.
 _Avoid_: Critic, tester, QA
 
 **Track**:

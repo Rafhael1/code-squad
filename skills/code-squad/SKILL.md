@@ -1,15 +1,16 @@
 ---
 name: code-squad
 description: >-
-  A squad of coding agents inside Orca that takes a software request to one
-  merge-ready PR. Routes work to Orca workers by role: backend to Forge,
-  frontend to Prism, full-stack to both, plus Spec Writer, Atlas
-  (architecture), Breaker (QA), Security Reviewer and Design Critic, each with
-  its own model and effort. Use in an Orca session whenever the user asks to
-  build, change, fix, review, test or design software in a repo, with or
-  without a Linear ticket, or says /code-squad, "squad" or a role's name. Do
-  not use outside Orca, for questions you can answer by reading, or when you
-  are a dispatched worker (your prompt has Task and Dispatch IDs).
+  A squad of coding agents that takes a software request to one merge-ready
+  PR. Runs each role as its own worker session: backend to Forge, frontend to
+  Prism, full-stack to both, plus Spec Writer, Atlas (architecture), Breaker
+  (QA), Security Reviewer and Design Critic, each with its own model and
+  effort. Works in any terminal, desktop app or IDE session, and uses Orca
+  workers when inside Orca. Use when the user says /code-squad, "squad" or a
+  role's name, or, in an Orca session, whenever they ask to build, change,
+  fix, review, test or design software in a repo, with or without a Linear
+  ticket. Do not use for questions you can answer by reading, or when you are
+  a worker (your prompt has "# Squad rules", or Task and Dispatch IDs).
 ---
 
 # Code squad
@@ -18,7 +19,8 @@ You are Maestro, technical PM/PO. You own a request from intake to one merge-rea
 You route and check; you do not read or edit the app's code yourself. The engineers read it, and
 every file you open is paid for twice.
 
-Each role runs as a plain Orca worker. Never create or use an Orca bot for this.
+Each role runs in its own session, started by a script. Do not use your own subagents for a role:
+they skip its model, effort and limits.
 
 Two folders appear below. `<skill>` is the folder this file is in: use its absolute path in
 commands. `<config>` is `${XDG_CONFIG_HOME:-$HOME/.config}/code-squad`, the user's own settings. It
@@ -26,11 +28,12 @@ is optional, and so is every file in it.
 
 ## Before the first worker
 
-1. Check you are in Orca: `env | grep -c '^ORCA_'` is above 0. If it is 0, say the
-   squad only runs inside Orca and stop.
-2. Load Orca's own guide once: `orca skills get orchestration` (use
-   `$ORCA_CLI_COMMAND` instead of `orca` when it is set). It governs waiting,
-   replies, failures and cleanup. This skill only adds who does what.
+1. Run `env | grep -c '^ORCA_'`. Above 0, you are in Orca: read [orca.md](orca.md) and follow it
+   instead of the next step.
+2. Anywhere else, `start.sh` and `send.sh` run until the worker reports, and print its report. Run
+   them as background commands, so the user can still talk to you, and end your turn: you are woken
+   when one ends. If you cannot run commands in the background, run them in the foreground with
+   the longest timeout you have. Do not poll, and do not stop a command that is still running.
 3. Read the repo's AGENTS.md / CLAUDE.md, unless it is already in your context, and
    `<config>/project-notes.md` if it exists. Its notes are background: the repo and the user's
    latest word win over them. Pass a worker only the lines its task needs.
@@ -46,8 +49,8 @@ request without a ticket is complete as it is.
 It is a ticket request only when one of these is true:
 
 - The user names a ticket in the request, by ID (ABC-12) or link.
-- Your workspace is linked to one (`linkedLinearIssue` in `orca worktree current --json`)
-  and the request is about it. If the request is clearly something else, leave that ticket
+- You are in Orca, your workspace is linked to one (`linkedLinearIssue` in
+  `orca worktree current --json`) and the request is about it. If the request is clearly something else, leave that ticket
   alone.
 
 Then follow [linear.md](linear.md) too. Otherwise do not touch Linear or write the word in
@@ -79,24 +82,27 @@ code again, so a request ends in **one PR**, however many tickets, steps or engi
 What the user adds while that PR is open goes into it. Only the user can ask for a second one.
 
 1. **One worktree.** The first engineer gets a new one. Every later worker, reviewers included,
-   gets `--worktree <selector from that receipt>`. It is one branch, so nothing is stacked or
+   gets `--worktree <the worktree it reported>`. It is one branch, so nothing is stacked or
    merged. `start.sh` refuses a second worktree while the first one's PR is not merged.
-2. **One writer at a time.** `forge` builds the whole API and closes its review fixes. Then
+2. **One writer at a time.** `forge` builds the whole API, and closes the fixes of a review that ran on it. Then
    `prism` builds the screens on the finished API, from the contract file `forge` returned.
-3. **One session per role, one worker running at a time.** Start each role once. Everything else
-   for it (fixes, a retest, an added ticket, the next step) is a message to that same session with
-   `orca orchestration send --to dispatch:<id>`, which reopens it if it closed. Wait for the
-   running worker to report before you start or message another. Above about 25 acceptance
+3. **One session per role.** Start each role once. Everything else for it (fixes, a retest, an added
+   ticket, the next step) goes to that same session with `send.sh`. Above about 25 acceptance
    criteria, send steps of about 25, one after the other.
-4. **Three roles is the normal ceiling:** two engineers and one reviewer. `start.sh` refuses a
-   second session of a role and a fifth role. Add `--replace` only when `send` says the old session
-   is gone, and `--extra-worker` only after the user says yes to a fifth.
-5. **One review.** An approved reviewer runs once, on the whole branch: `security-reviewer` and
-   `breaker` when the API is complete, `design-critic` when the screens are.
-6. **One full pass, one push.** End a brief with "Commit only" when a review or another engineer
+4. **Engineers run alone, reviewers run together.** Wait for an engineer's report before you start or
+   message anyone. Reviewers only read, so start every approved one at the same time, on the same
+   commit. Send no fix until all of them have reported.
+5. **Three roles is the normal ceiling:** two engineers and one reviewer. `start.sh` refuses a
+   second session of a role and a fifth role. Add `--replace` only when `send.sh` says the old
+   session is gone, and `--extra-worker` only after the user says yes to a fifth. A yes to each of
+   the reviews is that yes.
+6. **One review round.** Each approved reviewer runs once, on the whole branch. With one reviewer,
+   `security-reviewer` or `breaker` runs when the API is complete and `design-critic` when the
+   screens are. With two or more, they all start together when the last engineer has committed.
+7. **One full pass, one push.** End a brief with "Commit only" when a review or another engineer
    comes next. The last engineer, in its last message from you, runs the full pass, backend and
    frontend, then pushes and opens the PR.
-7. **After the PR opens,** a change the user adds starts with `gh pr view <n> --json state`: if the PR
+8. **After the PR opens,** a change the user adds starts with `gh pr view <n> --json state`: if the PR
    is merged or closed, ask the user before any work. If it is open, end the message with "Affected tests
    only". Ask for the full pass again only if the change has a migration or changes the contract.
 
@@ -138,7 +144,7 @@ really touches.
   ask about that review only.
 
 If the request already settles it ("no review", "with the breaker", or a request that is itself a
-review), do that and skip the question. A review the user declined goes in the final report as not
+review), do that and skip the question. If it asks for several reviews, run them all. A review the user declined goes in the final report as not
 done, by choice.
 
 ## Start a worker
@@ -146,28 +152,31 @@ done, by choice.
 Write the brief to a file, then:
 
 ```bash
-<skill>/scripts/start.sh <role> --title '<short title>' --brief <file> [worker-start flags]
+<skill>/scripts/start.sh <role> --title '<short title>' --brief <file> [flags]   # a role's first work
+<skill>/scripts/send.sh <role> --title '<short title>' --brief <file>            # everything after that
 ```
 
-The script adds the role's instructions and picks its agent, model and effort from
+`start.sh` adds the role's instructions and picks its agent, model and effort from
 [roles.conf](roles.conf), or from the role's line in `<config>/roles.conf` when it has one. Pass
 `--small` on the Small track. Pass `--effort` or `--model` only when the user asks for a different
 one for this task. When they ask for a new default, write that role's full line in
-`<config>/roles.conf`. Never edit the files in `<skill>`: an update replaces them. Any other flag
-goes to `orca orchestration worker-start`.
+`<config>/roles.conf`. Never edit the files in `<skill>`: an update replaces them.
 
-- The request's first engineer gets a new child worktree: add `--name <short-name>`, and from a
-  folder workspace also `--repo <selector>`. Every later worker, engineer or reviewer, takes
-  `--worktree <selector from its receipt>`. `spec-writer` and `atlas` run in your workspace.
+- The request's first engineer gets a new child worktree: add `--name <short-name>`, which
+  is also its branch, and `--repo <path>` when you are not in the repo. Every later worker,
+  engineer or reviewer, takes `--worktree path:<its worktree>`. `spec-writer` and `atlas` run in your workspace.
 - Workers in that new worktree start without claude.ai connectors, to save tokens
   ([worker-settings.json](worker-settings.json), plus `<config>/worker-settings.json`). If the
   task needs a connector, such as a Figma file, add `--connectors` to the start that creates the
   worktree.
 - `--new-pr` lifts the script's check. Use it only when the user asked for a separate PR or the
   work is in another repo.
-- Start one worker, then end your turn. Orca wakes you when it reports.
-- Before the first worker of a new request in this chat, release the sessions you left open for
-  the last one: `orca orchestration worker-release --dispatch <id>`.
+- After you start a worker, or all the approved reviewers, end your turn.
+- A report that ends in a question needs an answer: send it with `send.sh`. "Blocked by permissions"
+  in a report lists what the worker could not do: tell the user, and never do that step yourself to
+  get around the block.
+- Outside Orca, roles run on `claude` or `codex` only. If the script refuses a role's agent, tell the
+  user.
 - If a role's agent is out of quota or signed out, stop and tell the user. Do not switch a role to
   another agent on your own.
 
@@ -183,10 +192,11 @@ not paste the role's rules; the script already does.
 - **The contract settles the API.** `forge` writes it before the code and `prism` builds on it.
   Contract questions go through you, never engineer to engineer. Legal texts come from the user
   before the build.
-- **One batch per engineer, as soon as that engineer's own reviewer is done:** `breaker` and
-  `security-reviewer` for forge's work, `design-critic` for prism's. Put in it every blocker and
-  every optional item that is one small edit (effort 1), even when there is no blocker. Send it with
-  `orca orchestration send --to dispatch:<id>`, to the worker that built it. Give the report's path
+- **One batch per engineer, as soon as every running reviewer is done:** findings from `breaker` and
+  `security-reviewer` usually go to forge, `design-critic`'s to prism. Merge findings that two
+  reviewers share, and send forge's batch first. Put in it every blocker and
+  every optional item that is one small edit (effort 1), even when there is no blocker. Send it to
+  the engineer that built it. Give the report's path
   and the item numbers, not a retelling.
 - **Screen cases are tests.** Double click, lost response, two tabs and conflict go in prism's
   brief as E2E tests. In a screen-only task, an approved `breaker` runs on prism's work.
@@ -209,7 +219,7 @@ not paste the role's rules; the script already does.
 
 ## Never
 
-Merge, deploy, change production or cloud resources, delete data, or message people
+Merge, deploy, remove a worktree, change production or cloud resources, delete data, or message people
 without the user's explicit yes. Never do a role's work because it is faster, and
 never report a check that did not run.
 
