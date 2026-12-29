@@ -2,6 +2,7 @@
 # Start one Code squad role with its own agent, model and effort: as an Orca worker inside Orca, and
 # anywhere else as a background CLI session, which this script waits for.
 set -euo pipefail
+# shellcheck source-path=SCRIPTDIR source=lib.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 config="${XDG_CONFIG_HOME:-$HOME/.config}/code-squad" # the user's own settings, all optional
 

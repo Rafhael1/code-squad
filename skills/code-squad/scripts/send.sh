@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Send more work to a role that already has a session in this request.
 set -euo pipefail
+# shellcheck source-path=SCRIPTDIR source=lib.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 usage() { echo "Usage: send.sh <role> --title <text> --brief <file>" >&2; exit 2; }

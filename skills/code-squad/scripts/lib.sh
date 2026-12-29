@@ -1,6 +1,8 @@
 # Shared by start.sh and send.sh: where workers run, what each request already has, and how a worker
 # runs outside Orca.
 # shellcheck shell=bash
+# The scripts that source this set `role` and `run`, and read the variables set here.
+# shellcheck disable=SC2034,SC2154
 
 squad="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 orca="${ORCA_CLI_COMMAND:-orca}"
