@@ -1,18 +1,64 @@
-# Code squad
+<p align="center">
+  <img src="docs/images/banner.svg" width="100%" alt="Code squad. One request in, one merge-ready pull request out. A musical score where one melody passes from Maestro to forge, breaker and prism, and ends on one PR.">
+</p>
 
-An unofficial [Orca](https://github.com/stablyai/orca) skill that turns one software request into one merge-ready pull request.
+<p align="center">
+  <a href="https://github.com/Rafhael1/code-squad/actions/workflows/test.yml"><img src="https://github.com/Rafhael1/code-squad/actions/workflows/test.yml/badge.svg" alt="Test status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Rafhael1/code-squad?color=0F4C5C" alt="MIT license"></a>
+  <a href="https://github.com/stablyai/orca"><img src="https://img.shields.io/badge/runs_in-Orca-0F4C5C" alt="Runs in Orca"></a>
+</p>
 
-You talk to **Maestro**, the coordinator. It picks who does the work, starts each one as an Orca worker with its own model and effort, checks what comes back and gives you the PR link. It never merges or deploys without your yes.
+<p align="center">
+  <a href="#install">Install</a> &nbsp;&nbsp; <a href="#use">Use</a> &nbsp;&nbsp; <a href="#the-squad">The squad</a> &nbsp;&nbsp; <a href="#house-rules">House rules</a> &nbsp;&nbsp; <a href="#your-settings">Your settings</a>
+</p>
 
-| Role | Does |
-| --- | --- |
-| `forge` | Backend, APIs, databases, CLIs, infra code, CI, production bugs |
-| `prism` | Web pages, components, styling, client state, accessibility |
-| `spec-writer` | A written spec, when you ask for one |
-| `atlas` | AWS, Azure and AI architecture, cost, choosing between designs |
-| `breaker` | Bug hunting in live flows, races and games |
-| `security-reviewer` | Security review of a change or repo |
-| `design-critic` | Review of a screen |
+Code squad is a skill for [Orca](https://github.com/stablyai/orca). You talk to **Maestro**, the coordinator. It picks who does the work, starts each one as an Orca worker with its own model and effort, checks what comes back and gives you the PR link. It never merges or deploys without your yes.
+
+```bash
+npx skills add Rafhael1/code-squad -g
+```
+
+A small fix, from a real run (shortened):
+
+> **You:** /code-squad fix slug(): "Hello,&nbsp; World!" should give "hello-world". No review.
+>
+> **Maestro:** Small track, Forge alone, no extra reviews.
+>
+> **Maestro:** slug() is fixed and in a draft PR. Tests pass, and the new regression test failed before the fix. Slugs for titles with punctuation will now differ, so check this if any are stored. Left for you: mark the PR ready and merge it.
+
+## How a request flows
+
+```mermaid
+flowchart LR
+    you([You]) -->|request| maestro[Maestro]
+    maestro --> forge[forge<br>API and contract]
+    forge --> review{{Review<br>only with your yes}}
+    review --> prism[prism<br>screens]
+    prism --> pr([One PR])
+    pr -->|you merge| done([Done])
+```
+
+This is a full-stack feature. Most requests need fewer steps. Maestro picks one of three tracks:
+
+| Track | For | What changes |
+| --- | --- | --- |
+| **Small** | Fixes, copy, config, small changes | One engineer on a cheaper model |
+| **Standard** | Features | The engineer writes a short contract, then builds |
+| **High risk** | Auth, billing, cross-system work, games | You approve the contract before the build |
+
+## The squad
+
+| Role | Plays | Default model |
+| --- | --- | --- |
+| `forge` | Backend, APIs, databases, CLIs, infra code, CI, production bugs | Opus 5.6 |
+| `prism` | Web pages, components, styling, client state, accessibility | Opus 5.6 |
+| `spec-writer` | A written spec, when you ask for one | Sonnet 5.6 |
+| `atlas` | AWS, Azure and AI architecture, cost, choosing between designs | Opus 5.6 |
+| `breaker` | Bug hunting in live flows, races and games | Opus 5.6 |
+| `security-reviewer` | Security review of a change or repo | Opus 5.6 |
+| `design-critic` | Review of a screen | Sonnet 5.6 |
+
+On the Small track, `forge` and `prism` use Sonnet 5.6. You can [change any of these](#your-settings).
 
 ## Install
 
@@ -42,11 +88,11 @@ In an Orca session, inside your repo, ask for what you want:
 - `/code-squad do ABC-12` (a Linear ticket, optional)
 - `Ask atlas whether this should be a queue or a cron job`
 
-Maestro answers in your language. It picks one of three tracks: **Small** for fixes and small changes, on a cheaper model, **Standard** for features, and **High risk** for things like auth and billing, where you approve the API contract before the build.
+Maestro answers in your language.
 
-## How it works, on purpose
+## House rules
 
-The squad saves tokens first, then time. These rules are not configurable:
+The squad saves tokens first, then time. These rules are its design, so they are not configurable:
 
 - **One request, one PR.** Everything you add while the PR is open goes into it.
 - **One worker at a time,** all in the same worktree. The API is finished before the screens start.
