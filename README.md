@@ -30,12 +30,10 @@ A small fix, from a real run (shortened):
 
 ```mermaid
 flowchart LR
-    you([You]) -->|request| maestro[Maestro]
-    maestro --> forge[forge<br>API and contract]
-    forge --> review{{Review<br>only with your yes}}
-    review --> prism[prism<br>screens]
-    prism --> pr([One PR])
-    pr -->|you merge| done([Done])
+    maestro([Maestro<br>takes your<br>request]) --> forge[forge<br>builds<br>the API]
+    forge --> review{{Review<br>only with<br>your yes}}
+    review --> prism[prism<br>builds the<br>screens]
+    prism --> pr([One PR<br>for you<br>to merge])
 ```
 
 This is a full-stack feature. Most requests need fewer steps. Maestro picks one of three tracks:
